@@ -37,7 +37,7 @@ def grid(i, t, mid, n, nb_):
 
 
 @nb.njit(cache=True)
-def find(s, t, mid, usd, buy, W=120, H=0.04, MIN=300.0, QUIET=1800):
+def find(s, t, mid, usd, buy, W=120, H=0.04, MIN=300.0, QUIET=1800, STRICT=True):
     """rows (sorted by market, time) where the price has just moved H within W seconds on real money"""
     out = []
     n = len(s) - 1
@@ -50,7 +50,7 @@ def find(s, t, mid, usd, buy, W=120, H=0.04, MIN=300.0, QUIET=1800):
             d = mid[k] - mid[lo - 1]
             if abs(d) >= H and money >= MIN and k - lo >= 2 and t[k] - last > QUIET:
                 out.append((j, t[k], d, mid[k])); last = t[k]
-            elif abs(d) >= H: last = max(last, t[k] - QUIET + 300)
+            elif STRICT and abs(d) >= H: last = max(last, t[k] - QUIET + 300)  # a jump that starts on too little money is skipped for 5 minutes
     return out
 
 

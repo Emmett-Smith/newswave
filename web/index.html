@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Newswave</title>
+    <meta name="description" content="Watch one piece of news ripple through hundreds of prediction markets, second by second." />
+    <link rel="stylesheet" href="style.css?v=7" />
+  </head>
+  <body>
+    <section id="stage">
+      <canvas id="gl" aria-label="A sea of buoys. Each buoy is one prediction market. A price rise lifts it, a fall pulls it under water."></canvas>
+      <div id="tags" aria-hidden="true"></div>
+      <header>
+        <h1>Newswave</h1>
+        <p>Each buoy is a bet on Polymarket. When news lands, its price moves, and the bets tied to it follow. Watch how far it spreads.</p>
+        <p id="key"><i class="u"></i>price up <i class="d"></i>price down</p>
+      </header>
+      <aside id="log">
+        <div id="clock"></div>
+        <div id="when"></div>
+        <p id="note"></p>
+        <p id="tally"><b id="count"></b> <span id="of"></span></p>
+        <ol id="movers"></ol>
+      </aside>
+      <div id="card" hidden>
+        <button id="close" aria-label="Close">×</button>
+        <h2 id="cq"></h2>
+        <p id="cp"></p>
+        <h3>Usually moves with</h3>
+        <ul id="cl"></ul>
+      </div>
+      <div id="foot">
+        <div id="moments" role="group" aria-label="News moments"></div>
+        <div id="bar">
+          <button id="play">Pause</button>
+          <input type="range" id="scrub" aria-label="Time" />
+          <input id="find" list="all" placeholder="Find a market" aria-label="Find a market" />
+          <datalist id="all"></datalist>
+        </div>
+      </div>
+    </section>
+    <main>
+      <section>
+        <h2>Two minutes for news to cross</h2>
+        <p>
+          I found thousands of sudden jumps in 10,600 markets and followed the markets tied to it. When the jump becomes visible, the others
+          have already made two thirds of their move. After two minutes they are nearly done.
+        </p>
+        <div class="legend"><i class="a"></i>Markets tied to the one that jumped <i class="b"></i>Random markets on the same topic</div>
+        <div id="c1" class="chart"></div>
+        <p class="note" id="n1"></p>
+      </section>
+      <section>
+        <h2>It learned who follows whom from prices alone</h2>
+        <p>
+          The program never reads the questions. It only sees which prices tend to move together, on at least three different days.
+          Still, it tied an end to the Iran blockade to cheaper oil, and each of the 19 Anthropic IPO bets on the map to another one. I locked it and tried it on six and a half
+          weeks it had never seen: of the tied markets that moved next, how many went the way it said?
+        </p>
+        <div id="c2" class="chart"></div>
+        <p class="note">Counted from 6 seconds to 10 minutes after each jump, November 8 to December 23. Lines show the 95% range from resampling days. About 60% of tied markets did not trade at a new price in that time, and are not counted.</p>
+      </section>
+      <section>
+        <h2>You can't race it by hand</h2>
+        <p>
+          If the others are late, can you buy them before they move? I paid the next price somebody really paid, and got out an hour later
+          at a price somebody really got. No case shows a clear profit, and after two minutes nothing is left. Fees would make each one worse.
+        </p>
+        <div id="c3" class="chart"></div>
+        <p class="note">Average profit per $1 contract in the weeks the program had never seen, with 95% ranges.</p>
+      </section>
+      <section id="pred">
+        <h2>What I said would happen</h2>
+        <table>
+          <thead><tr><th>Written before downloading those weeks</th><th>What happened</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Tied markets go the right way at least 65% of the time</td><td>67.6% (61.6 to 73.7)</td><td class="ok">Held</td></tr>
+            <tr><td>Also at least 65% when the two bets are about different events</td><td>64.2% (53.5 to 77.6)</td><td class="no">Failed</td></tr>
+            <tr><td>Random markets on the same topic don't follow</td><td>0.03¢ on average</td><td class="ok">Held</td></tr>
+            <tr><td>45% to 70% of the one-hour move is made at the jump, 75% to 95% after two minutes</td><td>66% and 87%</td><td class="ok">Held*</td></tr>
+            <tr><td>A price forecast beats "nothing changes" by 1% to 6%</td><td>1.3%</td><td class="ok">Held</td></tr>
+            <tr><td>Two minutes late there is no clear profit, and at 6 seconds the average is between −1¢ and +3¢</td><td>−0.4¢ and +0.9¢</td><td class="ok">Held</td></tr>
+          </tbody>
+        </table>
+        <p class="note">* My scoring script compared with the ten-minute move by mistake. Measured that way it is 70.4% and 93%, and the first number just misses.</p>
+        <p>Everything was a little weaker than in the weeks I built it on, where the right-way score was 76%. That is normal, and it is why the last weeks were kept apart. Changing the cut-offs afterwards, five ways, left the score between 68% and 71%.</p>
+      </section>
+      <section>
+        <h2>How it works</h2>
+        <div class="cols">
+          <div><h3>Every trade</h3><p>Polymarket trades settle on a public blockchain. I used all trades from August to December 23, 2026, in markets about slower news. Single games and short price bets are left out.</p></div>
+          <div><h3>Finding a link</h3><p>For each pair it compares price moves every five minutes. The day with the biggest shared move is thrown out, so one coincidence can't make a link. That step removed most of the nonsense.</p></div>
+          <div><h3>The map</h3><p>Markets that move together pull toward each other like springs. The heights are real prices. The rings are drawn for the eye, and their speed means nothing.</p></div>
+          <div><h3>What it leaves out</h3><p>Prices are trades, not standing offers. Block times are rounded to about two seconds. Moving together doesn't mean one caused the other: usually both heard the same news.</p></div>
+        </div>
+      </section>
+      <footer>
+        Trades: <a href="https://huggingface.co/datasets/SII-WANGZJ/Polymarket_data">Polymarket Data by Wang and Li</a>, MIT license.
+        <a href="https://github.com/Emmett-Smith/newswave">Code, rules and results</a>. <a href="https://threejs.org">three.js</a> draws the sea.
+        Built with AI assistance. Not trading advice.
+      </footer>
+    </main>
+    <script src="three.js"></script>
+    <script src="sea.js?v=7"></script>
+    <script src="scene.js?v=7"></script>
+    <script src="app.js?v=7"></script>
+    <script src="results.js?v=7"></script>
+    <script src="charts.js?v=7"></script>
+  </body>
+</html>
