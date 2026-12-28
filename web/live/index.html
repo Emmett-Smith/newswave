@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Newswave, live</title>
+    <meta name="description" content="Hundreds of prediction markets, live. Your browser learns which ones move together, then watches news spread between them." />
+    <link rel="stylesheet" href="../style.css?v=8" />
+    <link rel="stylesheet" href="live.css?v=1" />
+  </head>
+  <body>
+    <section id="stage">
+      <canvas id="gl" aria-label="A sea of buoys. Each buoy is one live prediction market. A price rise over the last day lifts it, a fall pulls it under water."></canvas>
+      <div id="tags" aria-hidden="true"></div>
+      <header>
+        <h1>Newswave, live</h1>
+        <p>Each buoy is a bet on Polymarket, open right now. Your browser learns which ones move together. When one jumps, watch the bets tied to it.</p>
+        <p id="key"><i class="u"></i>up in a day <i class="d"></i>down in a day</p>
+      </header>
+      <aside id="log">
+        <div id="clock"></div>
+        <div id="when"></div>
+        <p id="status" role="status">Finding today's bets…</p>
+        <h2 id="jumps">Latest jumps</h2>
+        <ol id="movers"></ol>
+      </aside>
+      <div id="card" hidden>
+        <button id="close" aria-label="Close">×</button>
+        <h2 id="cq"></h2>
+        <p id="cp"></p>
+        <h3 id="ch"></h3>
+        <ul id="cl"></ul>
+        <a id="news" target="_blank" rel="noopener">Search the news</a>
+      </div>
+      <div id="foot">
+        <div id="bar" hidden>
+          <button id="day">Last 24 hours</button>
+          <input type="range" id="scrub" aria-label="Time, over the last 24 hours" />
+          <button id="now">Live</button>
+        </div>
+      </div>
+    </section>
+    <main>
+      <section>
+        <h2>Does it work today?</h2>
+        <p>
+          Your browser learned the links from days 1 to 13 of the last 15. Then it looked at every jump in the last two days, which it had
+          not used, and asked whether the tied bets moved the way the links said.
+        </p>
+        <div id="score">Waiting for prices…</div>
+        <p class="note" id="scored"></p>
+        <p class="note">
+          Each move runs from ten minutes before the jump to ten minutes after, so this shows that the links are real. It does not mean you
+          can trade them. Price bets on the same coin have to move together, so the second bar leaves crypto out.
+        </p>
+      </section>
+      <section id="race"></section>
+      <section>
+        <h2>How it works</h2>
+        <div class="cols">
+          <div><h3>1. Read</h3><p>The page asks Polymarket's public feeds for about 540 busy bets and 15 days of five-minute prices. Single games and bets that end within days are left out.</p></div>
+          <div><h3>2. Learn</h3><p>It compares every pair. A link needs shared moves on three different days, and the biggest shared day is thrown out. It never reads the questions.</p></div>
+          <div><h3>3. Draw</h3><p>Tied bets pull together like springs, so related news gathers in one place. Topic names are added afterwards, from the words.</p></div>
+          <div><h3>4. Watch</h3><p>Live prices arrive as they change. A jump is 4¢ within two minutes that lasts three seconds. The page then waits for the tied bets.</p></div>
+        </div>
+      </section>
+      <footer>
+        <p>There is no server behind this page. Not affiliated with Polymarket, and not trading advice.</p>
+        <p><a href="../">The study behind it, with five replays</a> · <a href="https://github.com/Emmett-Smith/newswave">Code</a></p>
+      </footer>
+    </main>
+    <script src="../three.js"></script>
+    <script src="../scene.js?v=8"></script>
+    <script src="learn.js?v=1"></script>
+    <script src="live.js?v=1"></script>
+  </body>
+</html>

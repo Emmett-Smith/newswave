@@ -110,11 +110,11 @@
       if (this.rings.length > MAXR) this.rings.shift();
       this.pop[k] = 1;
     }
-    links(pairs) {
+    links(pairs, tall) {
       const a = new Float32Array(pairs.length * 6);
       pairs.forEach(([i, j], k) => {
         const p = this.nodes[i], q = this.nodes[j];
-        a.set([p[2], 0.35, p[3], q[2], 0.35, q[3]], k * 6);
+        a.set([p[2], tall ? this.h[i] + p[4] * 0.35 : 0.35, p[3], q[2], tall ? this.h[j] + q[4] * 0.35 : 0.35, q[3]], k * 6);
       });
       this.web.geometry.dispose();
       this.web.geometry = new T.BufferGeometry();
