@@ -21,7 +21,7 @@ def tape(parts=BUILD):
     ids = np.array([m[0] for m in M])
     c = duckdb.connect(); c.register("k", {"m": ids})
     f = ",".join(f"'{ROOT}/data/t_{p}.parquet'" for p in parts)
-    a = c.sql(f"SELECT m,t,buy,last,vwap,usd FROM read_parquet([{f}]) SEMI JOIN k USING(m) ORDER BY t,m").fetchnumpy()
+    a = c.sql(f"SELECT m,t,buy,last,vwap,usd FROM read_parquet([{f}]) SEMI JOIN k USING(m) ORDER BY t,m,buy").fetchnumpy()
     a = {k: np.asarray(v) for k, v in a.items()}
     a["i"] = np.searchsorted(ids, a["m"]).astype(np.int32)
     return M, a

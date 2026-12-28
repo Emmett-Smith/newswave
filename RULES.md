@@ -14,11 +14,11 @@ Written Dec 28 2026. The held-out weeks are November 8 to December 23, 2026. The
 
 **What I expect** (build weeks in brackets):
 
-1. Linked markets move the right way at least 65% of the time (75.7%), with the whole range above 50%.
-2. For links between different events alone, also at least 65% (80.6%).
+1. Linked markets move the right way at least 65% of the time (76.1%), with the whole range above 50%.
+2. For links between different events alone, also at least 65% (79.9%).
 3. Random markets on the same topic do not follow: their average move at 10 minutes is within 0.3 cents of zero (0.0).
-4. News takes about two minutes to cross. When the jump becomes visible, followers have made 45% to 70% of their one-hour move (57%), and after two minutes 75% to 95% (85%).
-5. The forecast's error is 1% to 6% smaller than the baseline's (3.4% when each week was left out in turn).
-6. It is not free money. Two minutes late, the trade has no clear profit: its range includes zero or lies below it (-0.3 cents, -1.6 to 1.0). At 6 seconds the average is between -1 and +3 cents (+0.9).
+4. News takes about two minutes to cross. When the jump becomes visible, followers have made 45% to 70% of their one-hour move (57%), and after two minutes 75% to 95% (84%).
+5. The forecast's error is 1% to 6% smaller than the baseline's (3.4% when each week was left out in turn, 3.3% as fitted).
+6. It is not free money. Two minutes late, the trade has no clear profit: its range includes zero or lies below it (-0.4 cents, -1.5 to 0.9). At 6 seconds the average is between -1 and +3 cents (+0.9).
 
 The held-out weeks are scored once by `python study/final.py score`, which refuses to run twice.
